@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus Event Management</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                CampusEvents
+            </a>
+
+            <span class="navbar-text text-white">
+                Smart Campus Event Management
+            </span>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <header class="hero py-5">
+        <div class="container">
+            <p class="text-uppercase small fw-semibold mb-2">
+                College event portal
+            </p>
+
+            <h1 class="display-5 fw-bold">
+                Discover. Register. Participate.
+            </h1>
+
+            <p class="lead mb-0">
+                Manage event registrations, seat availability and waiting lists in one place.
+            </p>
+        </div>
+    </header>
+
+
+    <main class="container py-4">
+
+        <!-- Dashboard Statistics -->
+        <section
+            class="row g-3 mb-4"
+            aria-label="Dashboard statistics"
+        >
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <span>Total Events</span>
+                    <strong id="totalEvents">0</strong>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <span>Active Registrations</span>
+                    <strong id="totalRegistrations">0</strong>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <span>Waiting List</span>
+                    <strong id="totalWaiting">0</strong>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <span>Available Seats</span>
+                    <strong id="availableSeats">0</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Available Events -->
+        <section class="mb-5">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Available Events</h2>
+                    <p>Choose an event to register.</p>
+                </div>
+            </div>
+
+            <div class="row g-3" id="eventContainer">
+                <div class="col-12">
+                    <p class="text-secondary">
+                        Loading events...
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Registration and Student Search -->
+        <section class="row g-4 mb-5">
+
+            <!-- Student Registration -->
+            <div class="col-lg-6">
+
+                <div class="panel h-100">
+
+                    <h2>Student Registration</h2>
+
+                    <p class="muted">
+                        Fill in your details. If seats are full, you will join the waiting list.
+                    </p>
+
+                    <!-- API Messages -->
+                    <div id="message" aria-live="polite"></div>
+
+                    <form id="registrationForm" novalidate>
+
+                        <div class="mb-3">
+                            <label for="studentId" class="form-label">
+                                Student ID
+                            </label>
+
+                            <input
+                                id="studentId"
+                                class="form-control"
+                                required
+                                maxlength="20"
+                                placeholder="e.g. 101"
+                            >
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="studentName" class="form-label">
+                                Student Name
+                            </label>
+
+                            <input
+                                id="studentName"
+                                class="form-control"
+                                required
+                                maxlength="60"
+                                placeholder="Your full name"
+                            >
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="department" class="form-label">
+                                Department
+                            </label>
+
+                            <select
+                                id="department"
+                                class="form-select"
+                                required
+                            >
+                                <option value="">
+                                    Select department
+                                </option>
+
+                                <option value="CSE">CSE</option>
+                                <option value="ECE">ECE</option>
+                                <option value="CSM">CSM</option>
+                                <option value="IT">IT</option>
+                                <option value="EEE">EEE</option>
+                                <option value="MECH">MECH</option>
+                                <option value="CIVIL">CIVIL</option>
+                            </select>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="eventSelect" class="form-label">
+                                Event
+                            </label>
+
+                            <select
+                                id="eventSelect"
+                                class="form-select"
+                                required
+                            >
+                                <option value="">
+                                    Loading events...
+                                </option>
+                            </select>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                Email
+                            </label>
+
+                            <input
+                                id="email"
+                                type="email"
+                                class="form-control"
+                                required
+                                placeholder="student@example.com"
+                            >
+                        </div>
+
+
+                        <button
+                            class="btn btn-primary w-100"
+                            type="submit"
+                        >
+                            Register for Event
+                        </button>
+
+                    </form>
+
+
+                    <p class="small muted mt-3 mb-0">
+                        Department limit:
+                        <strong id="departmentLimitText">
+                            Not applied
+                        </strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Student Search and Statistics -->
+            <div class="col-lg-6">
+
+                <div class="panel h-100">
+
+                    <h2>Find My Registration</h2>
+
+                    <p class="muted">
+                        Search using your Student ID.
+                    </p>
+
+
+                    <div class="input-group mb-3">
+
+                        <input
+                            id="searchStudent"
+                            class="form-control"
+                            placeholder="Enter Student ID"
+                        >
+
+                        <button
+                            id="searchButton"
+                            class="btn btn-outline-primary"
+                            type="button"
+                        >
+                            Search
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="studentSearchResult"
+                        aria-live="polite"
+                    ></div>
+
+
+                    <hr>
+
+
+                    <h3 class="h5">
+                        Event-wise Statistics
+                    </h3>
+
+                    <div
+                        id="eventStatistics"
+                        class="table-responsive"
+                    >
+                        <p class="text-secondary small">
+                            Loading statistics...
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Registration Management -->
+        <section class="panel mb-5">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Registration Management</h2>
+
+                    <p class="muted">
+                        Search, filter or cancel a registration.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Search and Filters -->
+            <div class="row g-2 mb-3">
+
+                <div class="col-md-4">
+
+                    <label
+                        class="form-label"
+                        for="adminSearch"
+                    >
+                        Search Student ID / Name
+                    </label>
+
+                    <input
+                        id="adminSearch"
+                        class="form-control"
+                        placeholder="Search registrations"
+                    >
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <label
+                        class="form-label"
+                        for="filterEvent"
+                    >
+                        Filter by Event
+                    </label>
+
+                    <select
+                        id="filterEvent"
+                        class="form-select"
+                    >
+                        <option value="">
+                            All events
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <label
+                        class="form-label"
+                        for="filterDepartment"
+                    >
+                        Filter by Department
+                    </label>
+
+                    <select
+                        id="filterDepartment"
+                        class="form-select"
+                    >
+                        <option value="">
+                            All departments
+                        </option>
+
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="CSM">CSM</option>
+                        <option value="IT">IT</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">MECH</option>
+                        <option value="CIVIL">CIVIL</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Registration Table -->
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Event</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody id="registrationTable">
+
+                        <tr>
+                            <td
+                                colspan="7"
+                                class="text-center muted"
+                            >
+                                Loading registrations...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Database Reset Notice -->
+            <div class="d-flex flex-wrap gap-2 mt-3">
+
+                <button
+                    id="resetDemo"
+                    class="btn btn-sm btn-outline-danger"
+                    type="button"
+                >
+                    Reset Demo Data
+                </button>
+
+                <span class="small muted align-self-center">
+                    Database reset is managed through the backend seed command.
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="py-4 text-center muted">
+
+        <small>
+            Smart Campus Event Management System ·
+            Built with HTML, CSS, Bootstrap, JavaScript,
+            Node.js, Express and MongoDB
+        </small>
+
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Application JavaScript: keep this order -->
+    <script src="js/api.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/registration.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

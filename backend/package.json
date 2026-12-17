@@ -1,0 +1,22 @@
+
+{
+  "name": "smart-campus-event-management-backend",
+  "version": "1.0.0",
+  "description": "Smart Campus Event Management System - Phase 2 Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node seed.js",
+    "indexes": "node scripts/index-performance.js"
+  },
+  "dependencies": {
+    "cors": "2.8.6",
+    "dotenv": "18.0.10",
+    "express": "5.3.0",
+    "mongoose": "9.13.6"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.14"
+  }
+}
